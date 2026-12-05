@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadia Antarah | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090609;
+  --pink: #d9a0bd;
+  --light: #f0cddd;
+  --text: #f7f1e8;
+  --muted: #c0aebb;
+  --line: rgba(217,160,189,.24);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090609 url("sky.jpeg") center top / cover fixed;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1100px, calc(100% - 42px));
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,10,9,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: "Playfair Display", serif;
+  color: var(--light);
+  font-size: 22px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.navlinks a:hover {
+  color: var(--pink);
+}
+
+.menu {
+  display: none;
+  background: transparent;
+  color: var(--pink);
+  border: 1px solid var(--line);
+  padding: 8px;
+  font-size: 18px;
+}
+
+section {
+  padding: 85px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 85px;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+h1 span, h2 span {
+  color: var(--pink);
+}
+
+.eyebrow {
+  color: var(--pink);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 50px;
+  border: none;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 540px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--pink);
+  margin-top: 25px;
+  margin-right: 10px;
+  color: var(--light);
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--pink);
+  color: #180d16;
+}
+
+.portrait {
+  aspect-ratio: 4/5;
+  border: 1px solid var(--pink);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #371e30, #110a12, #30182b);
+}
+
+.monogram {
+  font-family: "Playfair Display", serif;
+  font-size: 110px;
+  color: var(--light);
+  text-align: center;
+}
+
+.portrait-caption {
+  color: var(--muted);
+  letter-spacing: 3px;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Explore swipe cards */
+
+.explore-hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.explore-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 235px;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 15px 2px 20px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.explore-card {
+  min-height: 160px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  position: relative;
+  scroll-snap-align: start;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #391f33, #100a11);
+  transition: .3s;
+}
+
+.explore-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+}
+
+.explore-card strong {
+  color: var(--light);
+  font: 23px "Playfair Display", serif;
+}
+
+.explore-card small {
+  color: var(--muted);
+}
+
+.explore-card span {
+  position: absolute;
+  top: 15px;
+  color: var(--pink);
+  font-size: 25px;
+}
+
+/* About */
+
+.section-head {
+  margin-bottom: 35px;
+}
+
+.section-head h2 {
+  font-size: 45px;
+  margin-top: 10px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 45px;
+}
+
+.about-copy {
+  color: var(--muted);
+}
+
+.about-copy p {
+  margin-bottom: 18px;
+}
+
+.quote {
+  border-left: 2px solid var(--pink);
+  padding: 15px 20px;
+  margin-top: 25px;
+  color: var(--light);
+  font: italic 20px "Playfair Display", serif;
+}
+
+.info-card, .card {
+  background: rgba(24,15,24,.88);
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.info-row span:first-child {
+  color: var(--muted);
+}
+
+.info-row span:last-child {
+  color: var(--light);
+  text-align: right;
+}
+
+/* Interests */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  min-height: 185px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+}
+
+.card .symbol {
+  font-size: 26px;
+  color: var(--pink);
+}
+
+.card h3 {
+  color: var(--light);
+  font-size: 23px;
+  margin: 13px 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  color: var(--light);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+/* Dream */
+
+.dream {
+  text-align: center;
+  background: rgba(70,35,65,.25);
+}
+
+.dream h2 {
+  font-size: clamp(35px, 6vw, 58px);
+  margin: 20px 0;
+}
+
+.dream p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+}
+
+footer {
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Mobile responsive */
+
+@media(max-width:760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 70px 0;
+  }
+
+  .portrait {
+    max-width: 330px;
+    margin: auto;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-rail {
+    grid-auto-columns: 205px;
+  }
+
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #100a11;
+    flex-direction: column;
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="wrap">
+  <a class="brand" href="#home">SA ✿</a>
+  <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  <div class="navlinks">
+    <a href="#explore">Explore</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#interests">Interests</a>
+    <a href="#dream">My Dream</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<div class="wrap">
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Welcome to my world</div>
+    <h1>Sadia <span>Antarah.</span></h1>
+    <p>A student with a creative soul, a curious mind, and a passion for business, accounting, technology and beautiful design.</p>
+    <a class="btn" href="#about">Discover my story</a>
+    <a class="btn" href="#explore">Explore</a>
+  </div>
+
+  <div class="portrait">
+    <div>
+      <div class="monogram">SA</div>
+      <div class="portrait-caption">Creativity · Ambition · Grace</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="explore" id="explore">
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">A little map of my world</div>
+    <h2>Explore <span>my story</span></h2>
+    <p class="explore-hint">Swipe the cards or click one to open that part of my portfolio.</p>
+  </div>
+
+  <div class="explore-rail">
+    <a class="explore-card" href="#about">
+      <span>✧</span>
+      <strong>About Me</strong>
+      <small>Get to know me</small>
+    </a>
+
+    <a class="explore-card" href="#education">
+      <span>☾</span>
+      <strong>Education</strong>
+      <small>My learning journey</small>
+    </a>
+
+    <a class="explore-card" href="#interests">
+      <span>✿</span>
+      <strong>Interests</strong>
+      <small>Things I love</small>
+    </a>
+
+    <a class="explore-card" href="#dream">
+      <span>☆</span>
+      <strong>My Dream</strong>
+      <small>Where I'm heading</small>
+    </a>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">01 / Get to know me</div>
+    <h2>A little <span>about me</span></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>I'm Sadia Antarah, a student who loves creativity, aesthetics, and exploring new things. I enjoy beautiful designs, photography, writing, and making meaningful memories.</p>
+
+      <p>I'm interested in business, accounting, and technology. I love expressing my personality through creativity and design.</p>
+
+      <p>My goal is to become independent, keep learning, and make my own little world beautiful.</p>
+
+      <div class="quote">
+        A creative mind, an ambitious heart, and a world of possibilities.
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-row"><span>Name</span><span>Sadia Antarah</span></div>
+      <div class="info-row"><span>Location</span><span>Rajshahi, Bangladesh</span></div>
+      <div class="info-row"><span>Education</span><span>RAJCPSC College</span></div>
+      <div class="info-row"><span>Interests</span><span>Business & Technology</span></div>
+      <div class="info-row"><span>Future Goal</span><span>Chartered Accountant</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">02 / Learning & Growing</div>
+    <h2>My <span>Education</span></h2>
+  </div>
+
+  <div class="card">
+    <div class="symbol">✧</div>
+    <h3>RAJCPSC College</h3>
+    <p>My academic journey is helping me explore new ideas, build knowledge, and develop an interest in business and accounting.</p>
+  </div>
+</div>
+</section>
+
+<section id="interests">
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">03 / Things I Enjoy</div>
+    <h2>My <span>Interests</span></h2>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">⌘</div>
+      <h3>Coding</h3>
+      <p>Exploring technology and bringing ideas to life.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">✿</div>
+      <h3>Drawing & Design</h3>
+      <p>Expressing imagination through creativity and visuals.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">☼</div>
+      <h3>Travelling</h3>
+      <p>Discovering new places and collecting memories.</p>
+    </div>
+  </div>
+
+  <div class="tags">
+    <span class="tag">Flowers</span>
+    <span class="tag">Sunsets</span>
+    <span class="tag">Photography</span>
+    <span class="tag">Writing</span>
+    <span class="tag">Music</span>
+    <span class="tag">Pink</span>
+    <span class="tag">Cute Things</span>
+  </div>
+</div>
+</section>
+
+<section class="dream" id="dream">
+<div class="wrap">
+  <div class="eyebrow">04 / My Future</div>
+  <h2>Dreaming of becoming a<br>
+  <span>Chartered Accountant.</span></h2>
+  <p>I want to keep learning, grow with confidence, and build a future shaped by knowledge, independence, and purpose.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Sadia Antarah. Made with love ♡
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+  </html>
